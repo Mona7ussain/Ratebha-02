@@ -8,6 +8,13 @@
       "when": 1796523974168,
       "tag": "0000_create_rattibha_tables",
       "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1796525593396,
+      "tag": "0001_items_week_anytime",
+      "breakpoints": true
     }
   ]
 }

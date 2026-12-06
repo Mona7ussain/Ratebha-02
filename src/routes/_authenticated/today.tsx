@@ -20,7 +20,6 @@ import {
   conflictIds,
   findConflicts,
   isOverdue,
-  longestFreeToday,
   sortItems,
   suggestStart,
 } from "@/lib/schedule";
@@ -43,6 +42,13 @@ function TodayPage(): ReactElement {
   const t = useAddress();
   const { items, profile, goal, hours } = usePlanner();
   const { clock, addOpen, addKey } = useAppState();
+  // Minutes given to the goal today: starts at 0 and grows with the goal tasks added for today.
+  const goalMinutesToday =
+    goal === null
+      ? 0
+      : items
+          .filter((item) => item.goal_id === goal.id && item.date === clock.today)
+          .reduce((sum, item) => sum + item.duration_min, 0);
   const { category: selectedCategory } = Route.useSearch();
   const filter = CATEGORIES.find((category) => category === selectedCategory) ?? null;
   const navigate = Route.useNavigate();
@@ -122,7 +128,7 @@ function TodayPage(): ReactElement {
         <Card className="flex items-start gap-3 p-5">
           <Target className="mt-1 size-5 shrink-0 text-primary" aria-hidden="true" />
           <div>
-            <p className="text-3xl font-bold">{toAr(longestFreeToday(items, hours, clock))}</p>
+            <p className="text-3xl font-bold">{toAr(goalMinutesToday)}</p>
             <p className="mt-1 text-sm text-muted-foreground">دقيقة متاحة لهدفك</p>
           </div>
         </Card>

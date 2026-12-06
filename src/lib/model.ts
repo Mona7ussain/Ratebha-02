@@ -51,6 +51,7 @@ export const itemSchema = z.object({
   done: z.boolean(),
   auto_schedule: z.boolean(),
   goal_id: z.string().nullable(),
+  week_anytime: z.boolean(),
 });
 
 export const profileSchema = z.object({

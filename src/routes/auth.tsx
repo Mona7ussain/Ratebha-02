@@ -39,6 +39,10 @@ function AuthPage(): ReactElement {
   }, []);
 
   async function submit(): Promise<void> {
+    if (mode !== "login" && name.trim() === "") {
+      setError("يرجى كتابة الاسم.");
+      return;
+    }
     setPending(true);
     setError(null);
     setNotice(null);
@@ -186,7 +190,6 @@ function AuthPage(): ReactElement {
                 }}
                 autoComplete="name"
                 required
-                pattern=".*\\S.*"
                 maxLength={40}
                 className={FIELD}
               />

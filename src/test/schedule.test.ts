@@ -33,6 +33,7 @@ function item(id: string, over: Partial<Item>): Item {
     done: false,
     auto_schedule: false,
     goal_id: null,
+    week_anytime: false,
     ...over,
   };
 }

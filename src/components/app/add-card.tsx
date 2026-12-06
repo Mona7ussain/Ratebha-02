@@ -183,6 +183,7 @@ export function AddCard(): ReactElement {
         deadline: isTask && draft.deadline !== "" ? draft.deadline : null,
         auto_schedule: auto,
         goal_id: null,
+        week_anytime: false,
       },
       {
         onSuccess: closeAdd,

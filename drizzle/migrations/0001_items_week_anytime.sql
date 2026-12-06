@@ -1,0 +1,1 @@
+ALTER TABLE public.items ADD COLUMN IF NOT EXISTS week_anytime boolean NOT NULL DEFAULT false;

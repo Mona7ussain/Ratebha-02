@@ -69,6 +69,7 @@ export type Database = {
           start_time: string
           title: string
           user_id: string
+          week_anytime: boolean
         }
         ComputedFields: never
         Insert: {
@@ -86,6 +87,7 @@ export type Database = {
           start_time: string
           title: string
           user_id?: string
+          week_anytime?: boolean
         }
         Update: {
           auto_schedule?: boolean
@@ -102,6 +104,7 @@ export type Database = {
           start_time?: string
           title?: string
           user_id?: string
+          week_anytime?: boolean
         }
         Relationships: [
           {

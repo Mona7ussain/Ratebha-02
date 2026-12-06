@@ -12,7 +12,7 @@ import { goalSchema, itemSchema, profileSchema } from "./model";
 import { slotTime } from "./schedule";
 
 const ITEM_COLUMNS =
-  "id, kind, title, category, priority, date, start_time, duration_min, deadline, done, auto_schedule, goal_id";
+  "id, kind, title, category, priority, date, start_time, duration_min, deadline, done, auto_schedule, goal_id, week_anytime";
 const PROFILE_COLUMNS =
   "id, name, address_tone, available_from, available_to, remind_before_min, reminders_enabled";
 const GOAL_COLUMNS = "id, title, total_steps, done_steps, stage_names";
@@ -142,6 +142,18 @@ async function saveGoal(input: { goal: Goal | null; draft: GoalDraft }): Promise
   }
 }
 
+// Ticking a stage marks it and every stage before it done; unticking reopens it.
+async function setGoalSteps(input: { goal: Goal; done: number }): Promise<void> {
+  const total = Math.max(1, input.goal.stage_names.length);
+  const { error } = await supabase
+    .from("goals")
+    .update({ total_steps: total, done_steps: Math.min(Math.max(0, input.done), total) })
+    .eq("id", input.goal.id);
+  if (error !== null) {
+    fail(error.message);
+  }
+}
+
 async function stepGoal(goal: Goal): Promise<void> {
   const { error } = await supabase.rpc("advance_goal_step", { goal: goal.id });
   if (error !== null) {
@@ -191,4 +203,8 @@ export function useSaveGoal(): UseMutationResult<
 
 export function useStepGoal(): UseMutationResult<void, Error, Goal> {
   return useWrite(stepGoal);
+}
+
+export function useSetGoalSteps(): UseMutationResult<void, Error, { goal: Goal; done: number }> {
+  return useWrite(setGoalSteps);
 }

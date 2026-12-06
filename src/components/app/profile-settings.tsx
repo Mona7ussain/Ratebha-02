@@ -53,6 +53,10 @@ export function ProfileSettings({ onClose }: { onClose: () => void }): ReactElem
           onSubmit={(event) => {
             event.preventDefault();
             setNotice(null);
+            if (name.trim() === "") {
+              setNotice("يرجى كتابة الاسم.");
+              return;
+            }
             update.mutate(
               { id: profile.id, patch: { name: name.trim(), address_tone: tone } },
               {
@@ -75,7 +79,6 @@ export function ProfileSettings({ onClose }: { onClose: () => void }): ReactElem
                 setName(event.target.value);
               }}
               required
-              pattern=".*\\S.*"
               maxLength={40}
               autoComplete="name"
             />

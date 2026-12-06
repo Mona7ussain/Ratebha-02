@@ -62,8 +62,8 @@ export function ItemRow({
         <p className="mt-1 flex flex-wrap items-center gap-1.5 text-sm text-muted-foreground">
           <Clock className="size-3.5 shrink-0" />
           <span>
-            {toAr(item.duration_min)} دقيقة · {toAr(item.start_time)}
-            {date}
+            {toAr(item.duration_min)} دقيقة ·{" "}
+            {item.week_anytime ? "أي وقت هذا الأسبوع" : `${toAr(item.start_time)}${date}`}
           </span>
         </p>
         {showDeadline && item.deadline !== null ? (

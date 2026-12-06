@@ -67,7 +67,7 @@ function cellsOf(selected: string, view: View): Array<string | null> {
 
 function CalendarPage(): ReactElement {
   const t = useAddress();
-  const { items } = usePlanner();
+  const { items, weekly } = usePlanner();
   const { clock } = useAppState();
   const search = Route.useSearch();
   const navigate = Route.useNavigate();
@@ -81,6 +81,8 @@ function CalendarPage(): ReactElement {
     void navigate({ search: (previous) => ({ ...previous, date }), replace: true });
   }
   const busyDays = new Set(items.map((item) => item.date));
+  const weeklyWeeks = new Set(weekly.filter((item) => !item.done).map((item) => weekStart(item.date)));
+  const selectedWeekly = weekly.filter((item) => weekStart(item.date) === weekStart(selected));
   const clashing = conflictIds(items);
   const dayItems = sortItems(items.filter((item) => item.date === selected));
 
@@ -180,10 +182,29 @@ function CalendarPage(): ReactElement {
                     data-testid="day-dot"
                   />
                 ) : null}
+                {weeklyWeeks.has(weekStart(date)) ? (
+                  <span
+                    className="absolute top-1 h-0.5 w-5 rounded-full bg-primary"
+                    data-testid="week-mark"
+                  />
+                ) : null}
               </button>
             ),
           )}
         </div>
+        {selectedWeekly.length === 0 ? null : (
+          <div className="mt-8 rounded-[20px] bg-primary-soft p-4">
+            <h3 className="text-xl font-bold">مهام هذا الأسبوع</h3>
+            <p className="mt-2 text-sm text-muted-foreground">
+              {t("بدون يوم محدد، أنجزيها في أي وقت خلال الأسبوع.")}
+            </p>
+            <ul>
+              {selectedWeekly.map((item) => (
+                <ItemRow key={item.id} item={item} conflict={false} />
+              ))}
+            </ul>
+          </div>
+        )}
         <h3 className="mt-8 text-xl font-bold">جدول {dayMonth(selected)}</h3>
         {dayItems.length === 0 ? (
           <p className="pt-4 text-base text-muted-foreground">ما فيه شيء في هذا اليوم.</p>

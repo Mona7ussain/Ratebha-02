@@ -1,5 +1,5 @@
 import type { Clock } from "./dates";
-import type { Item, Priority } from "./model";
+import type { Goal, Item, Priority } from "./model";
 
 import { addDays, dayDiff, toMin } from "./dates";
 
@@ -315,6 +315,27 @@ export function stageStatuses(doneSteps: number, totalSteps: number): Array<Stag
   const perStage = totalSteps / STAGES;
   const finished = Math.min(STAGES, Math.floor(doneSteps / perStage + 1e-9));
   return Array.from({ length: STAGES }, (_unused, index): StageStatus => {
+    if (index < finished) {
+      return "done";
+    }
+    return index === finished ? "now" : "next";
+  });
+}
+
+// One status per named step. When each step counts once, done steps map 1:1; older goals spread steps over their stages.
+export function goalStageStatuses(goal: Goal): Array<StageStatus> {
+  const count = goal.stage_names.length;
+  if (count === goal.total_steps) {
+    return Array.from({ length: count }, (_unused, index): StageStatus => {
+      if (index < goal.done_steps) {
+        return "done";
+      }
+      return index === goal.done_steps ? "now" : "next";
+    });
+  }
+  const perStage = goal.total_steps / Math.max(1, count);
+  const finished = Math.min(count, Math.floor(goal.done_steps / perStage + 1e-9));
+  return Array.from({ length: count }, (_unused, index): StageStatus => {
     if (index < finished) {
       return "done";
     }
