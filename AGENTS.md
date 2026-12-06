@@ -70,3 +70,4 @@ them unused.
 - Keep account name and address tone in the owner-only profile; email signup passes them to the profile trigger and Google users can edit them in profile settings.
 - Save availability only with the proposal action, show review after the save succeeds, and disable approval during saves to prevent stale plans.
 - Use manifest-only installability and icons derived from the brand favicon; no offline cache or service worker without an explicit offline requirement.
+- Goal tasks with `week_anytime` stay out of day scheduling (`usePlanner().weekly`) and show as a week mark in the calendar; goal steps are the named `stage_names`, one step each.
