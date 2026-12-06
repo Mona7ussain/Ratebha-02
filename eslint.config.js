@@ -6,7 +6,38 @@ import reactRefresh from "eslint-plugin-react-refresh";
 import tseslint from "typescript-eslint";
 
 export default tseslint.config(
-  { ignores: ["dist", ".output", ".vinxi", ".oj-cache"] },
+  { ignores: ["dist", ".output", ".vinxi", ".oj-cache", "tools/oxlint"] },
+  // Companion apps, editor views and agent tooling folders are not app source.
+  {
+    ignores: [
+      "expo",
+      "mobile",
+      "desktop",
+      ".lovable",
+      ".agent",
+      ".agents",
+      ".claude",
+      ".claude-plugin",
+      ".codex",
+      ".continue",
+      ".cursor",
+      ".gemini",
+      ".opencode",
+      ".pi",
+      ".roo",
+      ".windsurf",
+      ".workspace",
+    ],
+  },
+  // Lovable Emails and the AI Gateway CLI write and rewrite these files.
+  {
+    ignores: [
+      "src/routes/lovable/email",
+      "src/routes/email/unsubscribe.ts",
+      "src/lib/email-templates",
+      "src/generated/ai-gateway/models.d.ts",
+    ],
+  },
   {
     extends: [js.configs.recommended, ...tseslint.configs.recommended],
     files: ["**/*.{ts,tsx}"],
@@ -37,4 +68,6 @@ export default tseslint.config(
     },
   },
   eslintPluginPrettier,
+  // A warning, so that formatting alone never fails the lint script.
+  { rules: { "prettier/prettier": "warn" } },
 );
